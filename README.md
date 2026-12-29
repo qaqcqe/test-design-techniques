@@ -41,7 +41,7 @@ claude plugin install test-design@test-design-techniques
 
 ### Codex, Cursor, OpenCode and other agents
 
-With the [skills CLI](https://github.com/vercel-labs/skills), which supports many coding agents:
+Listed on [skills.sh](https://skills.sh/qaqcqe/test-design-techniques). Install with the [skills CLI](https://github.com/vercel-labs/skills), which supports many coding agents:
 
 ```bash
 npx skills add qaqcqe/test-design-techniques
