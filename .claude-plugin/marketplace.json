@@ -12,7 +12,7 @@
       "name": "test-design",
       "source": "./",
       "description": "Auditable test case design for AI agents, the right test level (unit, integration, E2E), and mutation testing.",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "category": "testing",
       "keywords": [
         "testing",

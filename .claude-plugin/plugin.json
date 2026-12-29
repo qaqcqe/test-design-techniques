@@ -1,6 +1,6 @@
 {
   "name": "test-design",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Test design skills for AI agents: cases that cover boundaries, invalid inputs, rule combinations, state, time and failures, each traced to a technique and rule, with a coverage count. Also a test pyramid / E2E guide and mutation testing.",
   "author": {
     "name": "qaqcqe",
@@ -10,20 +10,23 @@
   "repository": "https://github.com/qaqcqe/test-design-techniques",
   "license": "MIT",
   "keywords": [
-    "testing",
-    "test-design",
-    "test-cases",
-    "qa",
+    "agent-skills",
     "boundary-value-analysis",
-    "equivalence-partitioning",
     "decision-table",
-    "state-transition",
-    "pairwise",
-    "test-pyramid",
     "e2e",
+    "edge-cases",
+    "equivalence-partitioning",
+    "istqb",
     "mutation-testing",
+    "pairwise",
+    "qa",
+    "state-transition",
+    "test-cases",
     "test-coverage",
-    "istqb"
+    "test-design",
+    "test-pyramid",
+    "testing",
+    "unit-tests"
   ],
   "icon": ".claude-plugin/icon.png"
 }

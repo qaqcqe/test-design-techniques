@@ -1,6 +1,6 @@
 ---
 name: missing-test-cases
-description: Derives test cases that cover boundaries, invalid inputs, rule combinations, state, time, concurrency and failures, with a coverage count and open questions. Use when writing test cases, a test plan or tests for a spec, user story, API, UI flow, bug fix or code; when reviewing test coverage; when asked "what should we test?", "what cases are missing?" or "write tests for X"; or when applying equivalence partitioning, boundary value analysis, decision tables, state transition, pairwise or other test design techniques.
+description: Test case design for edge cases and missing test cases. Derives test cases that cover boundaries, invalid inputs, rule combinations, state, time, concurrency and failures, with a coverage count and open questions. Use when writing test cases, a test plan or tests for a spec, user story, API, UI flow, bug fix or code; when reviewing test coverage; when asked "what should we test?", "what cases are missing?" or "write tests for X"; or when applying equivalence partitioning, boundary value analysis, decision tables, state transition, pairwise or other test design techniques.
 ---
 
 # Missing Test Cases
