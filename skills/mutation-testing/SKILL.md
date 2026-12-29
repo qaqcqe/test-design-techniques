@@ -1,6 +1,6 @@
 ---
 name: mutation-testing
-description: Proves your tests catch bugs: injects small faults (mutants) into the code and turns every mutant that survives into a missing test case. Use when coverage is high but bugs still escape, when asked to "check test quality", "find weak tests" or "run mutation testing", or when setting up Stryker, PIT, mutmut, cargo-mutants, Gremlins or Infection.
+description: Proves your tests catch bugs. Injects small faults (mutants) into the code and turns every mutant that survives into a missing test case. Use when coverage is high but bugs still escape, when asked to "check test quality", "find weak tests" or "run mutation testing", or when setting up Stryker, PIT, mutmut, cargo-mutants, Gremlins or Infection.
 ---
 
 # Mutation Testing

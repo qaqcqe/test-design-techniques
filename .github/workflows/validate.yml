@@ -1,0 +1,34 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  skills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Parse SKILL.md frontmatter and manifests
+        run: |
+          python - <<'PY'
+          import glob, json, re, sys, yaml
+          ok = True
+          for f in sorted(glob.glob("skills/*/SKILL.md")):
+              m = re.match(r"\A---\n(.*?)\n---\n", open(f).read(), re.S)
+              try:
+                  d = yaml.safe_load(m.group(1))
+                  assert d["name"] == f.split("/")[1], "name must match folder"
+                  assert 0 < len(d["description"]) <= 1024, "description length"
+                  print(f"ok  {f}")
+              except Exception as e:
+                  ok = False
+                  print(f"ERR {f}: {e}")
+          for f in [".claude-plugin/plugin.json", ".claude-plugin/marketplace.json", "skills.sh.json"]:
+              json.load(open(f)); print(f"ok  {f}")
+          sys.exit(0 if ok else 1)
+          PY

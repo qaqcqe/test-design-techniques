@@ -1,6 +1,6 @@
 {
   "name": "test-design",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Test design skills for AI agents: cases that cover boundaries, invalid inputs, rule combinations, state, time and failures, each traced to a technique and rule, with a coverage count. Also a test pyramid / E2E guide and mutation testing.",
   "author": {
     "name": "qaqcqe",
