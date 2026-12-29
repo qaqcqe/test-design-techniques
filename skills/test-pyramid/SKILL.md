@@ -1,11 +1,11 @@
 ---
-name: test-strategy
-description: Decide at which level each test belongs (unit, integration, contract, end-to-end, manual) and how many of each, using the test pyramid, testing trophy and honeycomb. Use when planning a test strategy, choosing between unit, integration and E2E tests, writing or reviewing end-to-end tests, fixing a slow or flaky test suite, or when asked "should this be an E2E test?", "how many E2E tests do we need?" or "what is the test pyramid?".
+name: test-pyramid
+description: Decides whether each test should be unit, integration, contract or end-to-end, and how many of each, using the test pyramid, testing trophy and honeycomb. Use when planning a test strategy, choosing between unit, integration and E2E tests, writing or reviewing end-to-end tests, fixing a slow or flaky test suite, or when asked "should this be an E2E test?" or "how many E2E tests do we need?".
 ---
 
 # Test Strategy: levels, shapes and end-to-end tests
 
-The `test-case-design` skill decides **which cases** to test. This skill decides **where** each case runs. The rule that matters most:
+The `missing-test-cases` skill decides **which cases** to test. This skill decides **where** each case runs. The rule that matters most:
 
 > **Test each behaviour at the lowest level that can catch its bug.**
 

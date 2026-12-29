@@ -1,0 +1,7 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "redirects": {
+    "test-case-design": "missing-test-cases",
+    "test-strategy": "test-pyramid"
+  }
+}

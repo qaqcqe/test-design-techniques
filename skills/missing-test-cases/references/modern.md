@@ -12,7 +12,7 @@ These techniques solve problems the classic ones cannot: there is no known expec
 
 **Examples**
 - Search: adding a filter returns a **subset** of the unfiltered results.
-- Sorting: sorting an already-sorted list returns the same list.
+- Sorting: any permutation of the input gives the same sorted output.
 - Pricing: doubling every quantity doubles the subtotal.
 - Route planning: the reverse route has the same length on two-way roads.
 - ML model: a slightly brighter image gets the same label.
@@ -132,4 +132,4 @@ FMEA (failure mode and effects analysis) is the formal version: list the failure
 
 ## 16. Mutation testing
 
-This evaluates the test suite rather than designing cases. It changes the code slightly and checks whether any test fails. See the `mutation-testing` skill.
+This evaluates the test suite rather than designing cases. It changes the code slightly and checks whether any test fails. See the `mutation-testing` skill, if it is installed.

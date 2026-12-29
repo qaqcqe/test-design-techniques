@@ -1,59 +1,70 @@
-# Test Design Techniques: agent skills that find the test cases AI misses
+# missing-test-cases: test design skills for AI coding agents
 
-AI coding agents write tests that pass, but they miss cases in predictable ways: only the happy path, one value per range, no boundaries, no invalid inputs, rules tested one at a time, no state history, and nothing about time, concurrency or failures.
+**Test cases you can audit.** Your agent models the spec, applies the right technique to every input, rule and state, sweeps 14 categories of commonly missed cases, and tells you exactly what is still uncovered and what it had to assume.
 
-This repository is a **Claude Code plugin** and a set of portable **Agent Skills** (`SKILL.md`). Together they give an agent a model-first process and a catalogue of **60 test design techniques**, so its test cases cover what a senior QA engineer would cover.
+```bash
+npx skills add qaqcqe/test-design-techniques
+```
 
-## What's inside
+Works with Claude Code, Codex, Cursor, OpenCode, Gemini CLI and [other agents](https://github.com/vercel-labs/skills). Listed on [skills.sh](https://skills.sh/qaqcqe/test-design-techniques).
 
-| Skill | Use it for |
+## What you get
+
+A verbatim excerpt (3 of 52 cases) of what Claude Sonnet wrote with `missing-test-cases` for a one-function checkout pricing spec ([the spec](evals/discount-rules/prompt.md)):
+
+```markdown
+| ID | Title | Technique | Covers | Level | Priority | Input (subtotal, isMember, coupon) | Expected |
+|---|---|---|---|---|---|---|---|
+| T05 | Zero | BVA | I1, R6, O4 | Unit | P1 | 0.00, false, none | error INVALID_SUBTOTAL |
+| T06 | Just above maximum | BVA | I1, R6, O4 | Unit | P1 | 10000.01, false, none | error INVALID_SUBTOTAL |
+| T14 | Three decimals, inside range (A1) | EG | I1, A1 | Unit | P1 | 49.995, false, SAVE20 | error INVALID_SUBTOTAL |
+
+## Coverage
+Elements: 23 (I1-I3, O1-O5, R1-R7, A1-A8) · Covered: 23 (A7 and A8 through the expected values of T35-T39 and every `total`) · Gaps: none
+
+## Questions and assumptions
+- **A1** Is a subtotal with more than two decimals (49.995) invalid, or rounded first? Assumed invalid. If it is rounded first, T14 and T15 change.
+```
+
+Every case says **which technique produced it, which rule it covers and how risky it is**. Every gap and every assumption is visible, so you can review the list in a minute instead of guessing what was left out.
+
+## The skills
+
+| Skill | What it does |
 |---|---|
-| [`test-case-design`](skills/test-case-design/SKILL.md) | Turning a spec, user story, API, UI flow or code into a complete set of cases: **model → techniques → cases → missing-case sweep → coverage matrix → level** |
-| [`test-strategy`](skills/test-strategy/SKILL.md) | Choosing the level for each case: test pyramid, testing trophy, honeycomb, and how to choose and stabilise end-to-end tests |
-| [`mutation-testing`](skills/mutation-testing/SKILL.md) | Checking that the suite really detects bugs, and turning surviving mutants into missing cases |
+| [`missing-test-cases`](skills/missing-test-cases/SKILL.md) | Spec, story, API, UI flow or code → model with IDs → techniques per element → cases → missing-case sweep → coverage count → runnable tests if you asked for code |
+| [`test-pyramid`](skills/test-pyramid/SKILL.md) | Puts each case at the right level (unit, integration, contract, E2E), and shows how to choose and stabilise E2E tests |
+| [`mutation-testing`](skills/mutation-testing/SKILL.md) | Proves the tests catch bugs: injects small faults and turns surviving mutants into missing cases |
 
-The `test-case-design` skill loads its references only when they are needed:
+`missing-test-cases` loads its references only when it needs them:
 
-| Reference | Techniques |
-|---|---|
-| [black-box.md](skills/test-case-design/references/black-box.md) | Equivalence partitioning, boundary value analysis (2- and 3-value), domain analysis, output partitioning, decision table, cause-effect graphing, classification tree, category-partition, each-choice, base-choice, pairwise, n-wise, orthogonal arrays, state transition (including N-switch), use case, scenario, syntax, CRUD, requirements-based |
-| [white-box.md](skills/test-case-design/references/white-box.md) | Statement, branch/decision, condition, condition/decision, MC/DC, multiple-condition, path, basis path (cyclomatic), loop, data-flow, function/call coverage |
-| [experience-based.md](skills/test-case-design/references/experience-based.md) | Error guessing, checklist-based, exploratory, session-based test management, exploratory tours, attack-based, SFDIPOT heuristics, defect taxonomies |
-| [collaboration.md](skills/test-case-design/references/collaboration.md) | User stories (3 Cs, INVEST), acceptance criteria, ATDD, specification by example, example mapping, Three Amigos |
-| [modern.md](skills/test-case-design/references/modern.md) | Metamorphic, property-based, model-based, fuzzing, random/statistical, risk-based, contract, golden master/approval/snapshot, differential, record and replay, fault injection and chaos, symbolic/concolic, search-based generation, visual regression, LLM evals and red-teaming, mutation |
-| [missing-case-checklist.md](skills/test-case-design/references/missing-case-checklist.md) | 13 categories of commonly missed cases: values, text, collections, time, money, state, concurrency, dependencies, security, platform, volume, configuration and migration, observability |
+- **[Black-box](skills/missing-test-cases/references/black-box.md)**: equivalence partitioning, boundary value analysis, domain analysis, decision tables, cause-effect graphs, classification trees, pairwise and other combinatorial methods, state transition, use case, syntax, CRUD
+- **[White-box](skills/missing-test-cases/references/white-box.md)**: branch, MC/DC, basis path, loop and data-flow coverage
+- **[Experience-based](skills/missing-test-cases/references/experience-based.md)**: error guessing, exploratory tours, attacks, SFDIPOT heuristics
+- **[Collaboration](skills/missing-test-cases/references/collaboration.md)**: acceptance criteria, ATDD, specification by example, example mapping
+- **[Modern](skills/missing-test-cases/references/modern.md)**: metamorphic, property-based, fuzzing, contract, golden master, fault injection, visual regression, LLM evals
+- **[Missing-case checklist](skills/missing-test-cases/references/missing-case-checklist.md)**: values, text, collections, files, time, money, state, concurrency, dependencies, security, platform, volume, migration, observability
 
 ## Install
 
-### Claude Code
+**Any agent** (Claude Code, Codex, Cursor, OpenCode, Gemini CLI, GitHub Copilot and more):
+
+```bash
+npx skills add qaqcqe/test-design-techniques
+```
+
+**Claude Code plugin:**
 
 ```text
 /plugin marketplace add qaqcqe/test-design-techniques
 /plugin install test-design@test-design-techniques
 ```
 
-Or from a terminal:
-
-```bash
-claude plugin marketplace add qaqcqe/test-design-techniques
-claude plugin install test-design@test-design-techniques
-```
-
-### Codex, Cursor, OpenCode and other agents
-
-Listed on [skills.sh](https://skills.sh/qaqcqe/test-design-techniques). Install with the [skills CLI](https://github.com/vercel-labs/skills), which supports many coding agents:
-
-```bash
-npx skills add qaqcqe/test-design-techniques
-```
-
-### Manually
-
-Copy the folders in `skills/` into your agent's skills directory, for example `~/.claude/skills/` for Claude Code or `.agents/skills/` in a project.
+**Manually:** copy the folders in `skills/` into your agent's skills directory (`~/.claude/skills/`, `~/.agents/skills/` or `.agents/skills/`).
 
 ## Use
 
-The skills trigger on their own when you ask for tests. You can also name them:
+The skills trigger on their own when you ask for tests. Or ask directly:
 
 ```text
 Write the test cases for the refund API in docs/refund-spec.md.
@@ -62,23 +73,31 @@ Should this checkout flow be covered by E2E or integration tests?
 Run mutation testing on src/pricing and tell me which tests are missing.
 ```
 
-A `test-case-design` answer always contains a test model, a case table (ID, technique, what it covers, level, input, expected result), the missing-case sweep, a coverage matrix with a gap count, and the open questions.
-
 ## Evaluation
 
-`evals/` holds three specs (checkout pricing, password reset, file upload API). Each has graders that check for the specific cases agents tend to miss. Run them with and without the plugin:
+`evals/` holds three specs (checkout pricing, password reset, file upload API) with graders for the cases agents tend to miss.
+
+Blind A/B run on 2026-12-29: Claude Sonnet, one run per arm, graded by a separate agent that did not know which answer used the skill.
+
+| Spec | Without skill | With skill |
+|---|---|---|
+| Checkout pricing | 4/4 graders, 53 cases | 4/4 graders, 52 cases |
+| Password reset | 2/2 graders, 95 cases | 2/2 graders, 86 cases |
+| File upload API | 2/2 graders, 73 cases | 2/2 graders, 70 cases |
+
+On specs that state their numbers explicitly, a strong model already finds the key cases without help. The measured difference was structure: every case traced to a technique and a rule, priorities, a coverage count and explicit assumptions. Harder evals (code-first tasks, vague specs) are next. Run the suite yourself:
 
 ```bash
-claude plugin eval . --runs 2 --no-publish
+claude plugin eval . --runs 3 --no-publish
 ```
 
 ## Contributing
 
-Issues and pull requests are welcome, especially new eval cases that show a missed case, and worked examples for the techniques. Please keep each technique entry in the same shape: **Use when**, **Procedure**, **Example**, **Often missed**.
+Issues and pull requests are welcome, especially eval cases where an agent misses a case, with or without the skill.
 
 ## Further reading
 
-- ISTQB Certified Tester Foundation Level syllabus v4.0, chapter 4 (test analysis and design)
+- ISTQB Certified Tester Foundation Level syllabus v4.0, chapter 4
 - ISO/IEC/IEEE 29119-4: test techniques
 - Lee Copeland, *A Practitioner's Guide to Software Test Design*
 - James Whittaker, *How to Break Software* and *Exploratory Software Testing*

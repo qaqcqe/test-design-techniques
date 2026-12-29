@@ -54,9 +54,9 @@ Every distinct path from entry to exit. Loops make the number of paths infinite,
 
 ## 7. Basis path testing (McCabe)
 
-Compute the cyclomatic complexity `V(G) = E − N + 2P`, or simply the number of decisions + 1. Then choose that many **linearly independent** paths, each adding at least one new edge. It gives a minimum case count that guarantees branch coverage.
+Compute the cyclomatic complexity `V(G) = E − N + 2P`, or simply the number of decisions + 1. Then choose that many **linearly independent** paths, each adding at least one new edge. Testing all V(G) basis paths guarantees branch coverage. V(G) is an upper bound: fewer cases can reach full branch coverage.
 
-Example: `canWithdraw` has D1, D2 (counted as 3 atomic conditions), and the loop's `for` and `if`. Counting atomic conditions gives `V(G) = 6 + 1 = 7`, so at least 7 independent paths.
+Example: `canWithdraw` has 4 decisions (D1, D2, the loop's `for` and its `if`), so `V(G) = 5`. Counting the atomic conditions of D2 separately, as some tools do, gives 7. About 4 cases already reach full branch coverage.
 
 ## 8. Loop testing
 

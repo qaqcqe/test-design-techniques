@@ -40,7 +40,7 @@ Running example used below: *an order discount rule. Subtotal is 0.01–10,000.0
 
 **Procedure**: for each boundary condition, pick an **ON** point (on the boundary), an **OFF** point (just across it), an **IN** point (inside the domain) and an **OUT** point (outside it). Vary one boundary at a time, with the other variables at typical IN values.
 
-**Example**: booking with `checkIn < checkOut ≤ checkIn + 30 days`. ON: `checkOut = checkIn + 30`. OFF: `+31`. ON for the lower bound: `checkOut = checkIn + 1`. OFF: `checkOut = checkIn`.
+**Example**: booking with `checkIn < checkOut ≤ checkIn + 30 days`. Closed upper bound: ON `checkOut = checkIn + 30` (valid), OFF `+31` (invalid). Open lower bound `checkIn < checkOut`: ON `checkOut = checkIn` (invalid, because the bound is open), OFF `checkOut = checkIn + 1` (valid).
 
 **Often missed**: boundaries that only exist when two values are combined.
 
@@ -74,15 +74,15 @@ Running example used below: *an order discount rule. Subtotal is 0.01–10,000.0
 | Subtotal ≥ 100 | – | – | N | Y | N | Y |
 | **Discount** | 0 | 20% | 0 | 10% | 20% | 20% (larger wins) |
 
-**Often missed**: columns where two rules apply at once (R6), and the tie-break rule.
+**Often missed**: columns where two rules apply at once (R6), and the rule that picks between them (here the larger discount, which is always the coupon's 20%).
 
 ## 6. Cause-effect graphing
 
 **Use when** the logic is too tangled to fill a decision table directly.
 
-**Procedure**: list causes (input conditions) and effects (outputs). Connect them with AND, OR and NOT. Add constraints between causes: Exclusive, Inclusive, One-and-only-one, Requires, and Masks. Convert the graph to a decision table and derive one case per column.
+**Procedure**: list causes (input conditions) and effects (outputs). Connect them with AND, OR and NOT. Add constraints between causes (Exclusive, Inclusive, One-and-only-one, Requires) and between effects (Masks). Convert the graph to a decision table and derive one case per column.
 
-**Example**: cause "coupon applied" *Requires* cause "coupon code valid"; effect "free shipping" = (member AND subtotal ≥ 100) OR (after-discount ≥ 75).
+**Example**: cause "coupon applied" *Requires* cause "coupon code valid"; effect "member discount" = member AND subtotal ≥ 100 AND NOT coupon applied; effect "free shipping" = after-discount ≥ 75.
 
 **Often missed**: constraints that make some combinations impossible, so cases get written for states the system can never reach.
 
@@ -141,7 +141,7 @@ Running example used below: *an order discount rule. Subtotal is 0.01–10,000.0
    - **Invalid transitions**: each "invalid" cell is tried once, and the expected result is rejection with no state change.
    - **N-switch**: every sequence of N+1 consecutive transitions. Use 1-switch when history matters.
 
-**Example**: order `Created → Paid → Shipped → Delivered`, with `Cancelled` reachable from Created and Paid. Invalid examples: `ship` while Created, `pay` while Cancelled, `cancel` while Delivered. 1-switch example: `Paid → Cancelled → (refund issued once)`.
+**Example**: order `Created → Paid → Shipped → Delivered`, with `Cancelled` reachable from Created and Paid. Invalid examples: `ship` while Created, `pay` while Cancelled, `cancel` while Delivered. 1-switch example (two consecutive transitions): `Created -pay→ Paid -cancel→ Cancelled`, then check that exactly one refund was issued.
 
 **Often missed**: invalid events (the state × event cells), repeated events (pay twice), and transitions back to an earlier state.
 

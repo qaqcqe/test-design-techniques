@@ -8,7 +8,7 @@ These techniques use knowledge of how software usually fails. They find what the
 
 **Use when** you know, or can find out, where similar systems fail.
 
-**Procedure**: list likely faults (a fault attack), then design one case per fault. Sources: past bugs in this product, bug trackers of similar products, support tickets, post-mortems, and [missing-case-checklist.md](missing-case-checklist.md).
+**Procedure**: list likely faults (a fault attack), then design one case per fault. Sources: past bugs in this repository (commit history, existing regression tests), bug reports or tickets the user provides, and [missing-case-checklist.md](missing-case-checklist.md).
 
 **Example**: "Discount is applied twice when the user goes back and resubmits." → submit the checkout, press back, submit again, and expect exactly one charge with exactly one discount.
 

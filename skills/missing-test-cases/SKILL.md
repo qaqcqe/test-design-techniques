@@ -1,21 +1,25 @@
 ---
-name: test-case-design
-description: Derive a complete set of test cases from a spec, user story, API, UI flow, bug report or code, so that boundaries, invalid inputs, rule combinations, state transitions, failures and edge cases are not missed. Use when writing test cases, a test plan or tests for a feature or bug fix, when reviewing test coverage, when asked "what should we test?", "what cases are missing?", "write tests for X", or when applying equivalence partitioning, boundary value analysis, decision tables, state transition, pairwise, or any other test design technique.
+name: missing-test-cases
+description: Derives test cases that cover boundaries, invalid inputs, rule combinations, state, time, concurrency and failures, with a coverage count and open questions. Use when writing test cases, a test plan or tests for a spec, user story, API, UI flow, bug fix or code; when reviewing test coverage; when asked "what should we test?", "what cases are missing?" or "write tests for X"; or when applying equivalence partitioning, boundary value analysis, decision tables, state transition, pairwise or other test design techniques.
 ---
 
-# Test Case Design
+# Missing Test Cases
 
-Agents and people under-test in the same predictable ways: happy path only, one value per partition, no boundaries, no invalid partitions, rules tested one at a time, no state history, and no time, concurrency or failure cases. This skill replaces "think of some cases" with a process: **model → techniques → cases → missing-case sweep → coverage matrix → level**.
+Produces a test case list you can audit: every case tied to a technique, the rule it covers and a priority, followed by a missing-case sweep, a coverage count and the assumptions that need confirming. If code was asked for, it then writes and runs the tests.
 
-A case list is not done until every element of the model is covered and the sweep finds nothing new.
+The usual gaps it is built to close: happy path only, one value per partition, no boundaries, no invalid partitions, rules tested one at a time, no state history, and no time, concurrency or failure cases.
+
+The process is **model → techniques → cases → missing-case sweep → coverage → level → tests**. A case list is not done until every element of the model is covered and the sweep finds nothing new.
 
 ## The process
 
-Do all six steps, in order. Do not start writing cases before step 1 is written down.
+Do the steps in order. Do not start writing cases before step 1 is written down.
+
+If tests already exist for the target, read them first. Map them into the model and coverage matrix, and report only the gaps.
 
 ### 1. Build the test model
 
-From the spec, code or conversation, list:
+From the spec, code or conversation, list the elements below and give each one a short ID (`I1` input, `O1` output, `R1` rule, `S1` state, `F1` flow, `D1` dependency, `A1` assumption). Cases refer to these IDs.
 
 - **Inputs**: every field, parameter, header, query string, config value, feature flag, file, and the clock. For each: type, valid range or format, required or optional, default.
 - **Outputs**: return values, UI states, messages, stored data, emitted events, side effects (email, payment, log).
@@ -24,7 +28,7 @@ From the spec, code or conversation, list:
 - **Flows and actors**: main flow, alternate flows, roles and permissions.
 - **Dependencies**: database, network, third-party API, queue, filesystem, clock. Each one can be slow, fail, or return garbage.
 - **Quality expectations**: performance, security, accessibility, localisation, compatibility.
-- **Unknowns**: anything the spec does not say. Write each as a question plus the assumption you will test against, and give every assumption a case so it is visible.
+- **Unknowns**: anything the spec does not say. Write each as a question plus the assumption you will test against, and give every assumption a case so it is visible. If one unknown changes many expected results (rounding mode, reject vs truncate, which discount wins), ask the user before writing the cases.
 
 ### 2. Choose techniques for every model element
 
@@ -50,47 +54,53 @@ How to apply each technique, with worked examples:
 
 ### 3. Derive the cases
 
-Follow each chosen technique's procedure from the references. Each case records ID, technique, the model elements it covers, level, preconditions, input and expected result.
+Follow each chosen technique's procedure from the references. Each case records ID, technique, the model element IDs it covers, level, priority (`P1` high risk, `P2`, `P3`), preconditions, input and expected result.
 
 - **Use concrete values.** Write `a@b.co` and `100.00`, not "a valid email" or "a large amount".
 - **Make the expected result checkable**: an exact value, message, state, or HTTP status. Never write "works correctly" or "handles it gracefully".
 - **Put one invalid input in each negative case**, so that one error cannot hide another.
+- **Take expected values from the spec, never from the implementation.** Code under test cannot be its own oracle.
 - **Name the oracle** when the expected value is not obvious: the spec line, the calculation, or the property used.
 
 ### 4. Run the missing-case sweep
 
-Go through [references/missing-case-checklist.md](references/missing-case-checklist.md) category by category. For each category write either the case IDs that cover it, or `N/A` with a reason. A category you did not mention counts as missed.
+Go through [references/missing-case-checklist.md](references/missing-case-checklist.md) category by category. For each category write either the case IDs that cover it, or `N/A` with a reason. Categories that are N/A for the same reason can share one line, for example `N/A (pure function, no I/O): 7, 8, 9, 11`. A category you did not mention counts as missed.
 
 ### 5. Build the coverage matrix and gap report
 
-Rows are every element from step 1: each partition, each boundary, each rule combination, each transition, each flow, each dependency failure, each assumption. The cell lists the covering case IDs. An empty row is a gap: add a case, or state why it is out of scope. End with the counts: elements, covered, gaps.
+Check that every element ID from step 1 (and every partition, boundary, rule combination and transition within it) appears in the `Covers` column of at least one case. An element with no case is a gap: add a case, or state why it is out of scope. Report: `Elements: N · Covered: N · Gaps: <IDs or none>`.
 
 ### 6. Put each case at the right level
 
-Use the lowest level that can catch the bug: unit before integration, integration before end-to-end. Keep end-to-end for flows that cross real boundaries. See the `test-strategy` skill.
+Use the lowest level that can catch the bug: unit before integration, integration before end-to-end. Keep end-to-end for flows that cross real boundaries. See the `test-pyramid` skill, if it is installed.
 
-If a test suite already exists, also use the `mutation-testing` skill to find faults the suite cannot detect.
+If a test suite already exists, also use the `mutation-testing` skill, if it is installed, to find faults the suite cannot detect.
+
+### 7. Write the tests, if code was asked for
+
+If the user asked for tests rather than a list of cases, write one test per case ID in the project's existing framework, style and folder layout. Use parameterised tests (table-driven) for partition and boundary rows. Put the case ID in each test name. Run the tests.
+
+A failing test is a possible bug in the code: report it with the case ID. Never change an expected value to match the actual output unless the spec says the expected value was wrong.
 
 ## Output format
 
 ```markdown
 ## Test model
-Inputs, outputs, rules, states, flows, dependencies, quality expectations, unknowns.
+I1… inputs, O1… outputs, R1… rules, S1… states, F1… flows, D1… dependencies, A1… assumptions
 
 ## Test cases
-| ID | Title | Technique | Covers | Level | Preconditions | Input | Expected |
+| ID | Title | Technique | Covers | Level | Priority | Input | Expected |
 
 ## Missing-case sweep
 | Category | Cases or N/A + reason |
 
-## Coverage matrix
-| Model element | Cases |
-Elements: N · Covered: N · Gaps: N
+## Coverage
+Elements: N · Covered: N · Gaps: <IDs or none>
 
-## Gaps, assumptions, questions
+## Questions and assumptions
 ```
 
-For a small function, keep each section short, but never drop steps 1, 4 or 5. They are what catch the missing cases.
+For a small function, keep each section short: a few lines of model, one shared N/A line in the sweep. Never drop steps 1, 4 or 5. They are what catch the missing cases.
 
 ## Red flags: you are about to miss cases
 
