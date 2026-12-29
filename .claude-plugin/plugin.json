@@ -1,0 +1,29 @@
+{
+  "name": "test-design",
+  "version": "0.1.0",
+  "description": "Help AI agents stop missing test cases: a model-first process plus 60 test design techniques (EP, BVA, decision tables, state transition, pairwise, MC/DC, metamorphic, property-based, contract and more), a missing-case checklist, test pyramid / E2E strategy, and mutation testing.",
+  "author": {
+    "name": "qaqcqe",
+    "url": "https://github.com/qaqcqe"
+  },
+  "homepage": "https://github.com/qaqcqe/test-design-techniques",
+  "repository": "https://github.com/qaqcqe/test-design-techniques",
+  "license": "MIT",
+  "keywords": [
+    "testing",
+    "test-design",
+    "test-cases",
+    "qa",
+    "boundary-value-analysis",
+    "equivalence-partitioning",
+    "decision-table",
+    "state-transition",
+    "pairwise",
+    "test-pyramid",
+    "e2e",
+    "mutation-testing",
+    "test-coverage",
+    "istqb"
+  ],
+  "icon": ".claude-plugin/icon.png"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "test-design-techniques",
+  "owner": {
+    "name": "qaqcqe",
+    "url": "https://github.com/qaqcqe"
+  },
+  "metadata": {
+    "description": "Test design skills that help AI agents find the test cases they usually miss."
+  },
+  "plugins": [
+    {
+      "name": "test-design",
+      "source": "./",
+      "description": "Model-first test case design with 60 techniques, a missing-case checklist, test strategy (pyramid, trophy, E2E) and mutation testing.",
+      "version": "0.1.0",
+      "category": "testing",
+      "keywords": ["testing", "test-design", "qa", "test-coverage", "mutation-testing", "e2e"]
+    }
+  ]
+}
