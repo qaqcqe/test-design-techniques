@@ -48,6 +48,8 @@ From the spec, code or conversation, list the elements below and give each one a
 
 For every relevant row select a criterion and state the bug it could reveal. Load only applicable guides. For large spaces name the bound, constraints and remaining risk. Keep explicit business rules even when sampling configurations.
 
+- [Boundary and operator design](references/boundary-operators.md) for independent range products, sloped thresholds, Boolean gates and relational substitutions. Choose the smallest design exposing the target fault.
+- [Interaction and history design](references/interactions-history.md) for distinguishing fault-producing combinations, repeated tuple coverage, legal and forbidden event pairs, return paths and cross-process data lifecycles.
 - [Partitions, Boolean rules and grammar](references/partition-logic-grammar.md) for weak/strong normal and robust classes, MUMCUT, grammar k-paths and adaptive random sampling.
 - [State, coupling and query design](references/state-coupling-query.md) for W/Wp conformance, process cycles, cross-call definitions and uses, or SQL predicates involving NULL and duplicates.
 - [Advanced design](references/advanced-design.md) §1 for coupled boundaries, competing validations and constrained or mixed-strength combinations, §2 for clause independence, masking, paths and weak assertions, §3 for event order, clocks and stateful generation. For small Boolean models optionally run [the interaction audit](scripts/interactions.py) as shown in §1.
