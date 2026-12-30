@@ -13,6 +13,16 @@ The process is **model → techniques → cases → missing-case sweep → cover
 
 For failure scenarios, use synthetic inputs and in-process fakes only. Leave host settings, services, shared resources and live traffic untouched. If no fake is available, propose a test seam and label the case unexecuted.
 
+## Find more faults per case
+
+For broad regression or a missed-bug audit, build an independent oracle before expanding inputs. Follow the user's budget. Keep focused reviews small.
+
+1. Draw a dependency map from each input through derived values, guards and transformations to observable results. List plausible faults per rule: swapped precedence, comparison on the wrong side, wrong rounding stage, stale state, omitted charge, accidental discount or cap. A candidate earns priority when the expected result would differ under one of those faults.
+2. **Unmask each check.** Start with valid, active companion fields. Change one field across a boundary while keeping later clamps, waivers and early exits from hiding the difference. For invalid partitions, test one invalid field at a time and each pair of simultaneous failures to verify precedence. Include nonzero companions when a neutral value can bypass validation.
+3. **Cross effective boundaries.** Solve for thresholds on derived totals, remainders, dates and remaining capacity, then test just below, at and above in raw inputs. For repeating bands, include interior transitions and the final partial band. Cross these witnesses with applicable modes, especially interacting flags and exceptional categories. For staged computations, choose values that distinguish per-item from aggregate rounding and one operation order from another.
+4. **Generate in layers.** First retain a small core of distinct fault witnesses. Then parameterize feature-specific partitions and constrained pairwise combinations. For a small set of coupled factors, exhaust the relevant decision table at each critical boundary. Check each observable component. Include an example where two correct-looking paths diverge. Avoid a blind Cartesian product of all fields.
+5. **Measure separately.** Deduplicate by typed inputs and ordered history. Report passing distinct cases, distinct reproducible faults detected, and unresolved risks separately. If a budget is fixed, replace redundant rows only after checking earlier fault coverage survives. Separate post-hoc fixes from blind evaluation. Never treat simulated faults as production bugs.
+
 ## Deep coverage for stateful features
 
 For a broad regression suite on a complex feature, expand by **distinct failure opportunities**. Keep focused reviews small. Honor explicit limits and retain the existing concurrency and boundary checks.
