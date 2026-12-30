@@ -23,6 +23,10 @@ For broad regression or a missed-bug audit, build an independent oracle before e
 4. **Generate in layers.** First retain a small core of distinct fault witnesses. Then parameterize feature-specific partitions and constrained pairwise combinations. For a small set of coupled factors, exhaust the relevant decision table at each critical boundary. Check each observable component. Include an example where two correct-looking paths diverge. Avoid a blind Cartesian product of all fields.
 5. **Measure separately.** Deduplicate by typed inputs and ordered history. Report passing distinct cases, distinct reproducible faults detected, and unresolved risks separately. If a budget is fixed, replace redundant rows only after checking earlier fault coverage survives. Separate post-hoc fixes from blind evaluation. Never treat simulated faults as production bugs.
 
+## Large configuration spaces
+
+When many categorical inputs jointly affect a result, a large row count can conceal missing combinations. Use a deterministic covering array with a reference oracle. For broad regression with cheap pure functions and at least eight coupled factors, first cover every valid pair, then escalate through triples and higher strengths while feasible. Choose the highest practical strength from the budget and execution cost. For independent factors, a useful construction is to place every assignment of the largest interacting subset into rows and fill other columns with balanced permutations that vary across those rows. Measure uncovered tuples on other subsets, then add rows for missing combinations. For large spaces use seeded balanced sampling and a measured interaction-coverage target, for example 99% of feasible five-way tuples, before stopping. Include guard-specific witnesses separately. Keep the small directed core first. Never claim exhaustive coverage from a sample.
+
 ## Deep coverage for stateful features
 
 For a broad regression suite on a complex feature, expand by **distinct failure opportunities**. Keep focused reviews small. Honor explicit limits and retain the existing concurrency and boundary checks.
