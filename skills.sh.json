@@ -3,5 +3,22 @@
   "redirects": {
     "test-case-design": "missing-test-cases",
     "test-strategy": "test-pyramid"
-  }
+  },
+  "groupings": [
+    {
+      "title": "Find missing tests",
+      "description": "Review a pull request for edge cases, missing assertions and regression risks.",
+      "skills": [
+        "missing-test-cases"
+      ]
+    },
+    {
+      "title": "Verify your suite",
+      "description": "Choose the right test level and check whether your assertions catch realistic faults.",
+      "skills": [
+        "test-pyramid",
+        "mutation-testing"
+      ]
+    }
+  ]
 }
