@@ -48,6 +48,8 @@ From the spec, code or conversation, list the elements below and give each one a
 
 For every relevant row select a criterion and state the bug it could reveal. Load only applicable guides. For large spaces name the bound, constraints and remaining risk. Keep explicit business rules even when sampling configurations.
 
+- [Partitions, Boolean rules and grammar](references/partition-logic-grammar.md) for weak/strong normal and robust classes, MUMCUT, grammar k-paths and adaptive random sampling.
+- [State, coupling and query design](references/state-coupling-query.md) for W/Wp conformance, process cycles, cross-call definitions and uses, or SQL predicates involving NULL and duplicates.
 - [Advanced design](references/advanced-design.md) §1 for coupled boundaries, competing validations and constrained or mixed-strength combinations, §2 for clause independence, masking, paths and weak assertions, §3 for event order, clocks and stateful generation. For small Boolean models optionally run [the interaction audit](scripts/interactions.py) as shown in §1.
 - [System design](references/system-design.md) for concurrent data, retries, recovery, migration, workload, accessibility, Unicode and agent actions. Select the matching recipe and record its observable evidence.
 
