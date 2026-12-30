@@ -1,6 +1,6 @@
 ---
 name: missing-test-cases
-description: Test case design for edge cases and missing test cases. Derives test cases that cover boundaries, invalid inputs, rule combinations, state, time, concurrency and failures, with a coverage count and open questions. Use when writing test cases, a test plan or tests for a spec, user story, API, UI flow, bug fix or code; when reviewing test coverage; when asked "what should we test?", "what cases are missing?" or "write tests for X"; or when applying equivalence partitioning, boundary value analysis, decision tables, state transition, pairwise or other test design techniques.
+description: Find missing test cases, edge cases and regression risks when reviewing a pull request, fixing a bug, adding a feature or auditing test coverage. Use for test design from code, specs, APIs and UI flows. Check existing assertions, then prioritize gaps with concrete inputs and expected results. Apply equivalence partitioning, boundary value analysis, decision tables, pairwise testing and state transitions where relevant.
 ---
 
 # Missing Test Cases
@@ -15,7 +15,7 @@ The process is **model → techniques → cases → missing-case sweep → cover
 
 Do the steps in order. Do not start writing cases before step 1 is written down.
 
-If tests already exist for the target, read them first. Map them into the model and coverage matrix, and report only the gaps.
+If tests already exist for the target, read them first. Map them into the model and coverage matrix, and report only the gaps, highest risk first. Cite the closest existing test and explain which assertion is missing. Label unverified assumptions and distinguish proposed tests from tests actually run.
 
 ### 1. Build the test model
 

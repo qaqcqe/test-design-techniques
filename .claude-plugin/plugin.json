@@ -1,7 +1,7 @@
 {
   "name": "test-design",
-  "version": "0.2.2",
-  "description": "Test design skills for AI agents: cases that cover boundaries, invalid inputs, rule combinations, state, time and failures, each traced to a technique and rule, with a coverage count. Also a test pyramid / E2E guide and mutation testing.",
+  "version": "0.2.3",
+  "description": "Find missing test cases and edge cases in pull requests, bug fixes and new features. Get prioritized inputs and expected results, choose unit, integration or E2E tests, and check assertions with mutation testing.",
   "author": {
     "name": "qaqcqe",
     "url": "https://github.com/qaqcqe"
@@ -12,14 +12,17 @@
   "keywords": [
     "agent-skills",
     "boundary-value-analysis",
+    "code-review",
     "decision-table",
     "e2e",
     "edge-cases",
     "equivalence-partitioning",
     "istqb",
+    "missing-test-cases",
     "mutation-testing",
     "pairwise",
     "qa",
+    "regression-testing",
     "state-transition",
     "test-cases",
     "test-coverage",
