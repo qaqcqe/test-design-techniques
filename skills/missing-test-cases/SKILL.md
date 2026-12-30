@@ -74,7 +74,22 @@ Check that every element ID from step 1 (and every partition, boundary, rule com
 
 Use the lowest level that can catch the bug: unit before integration, integration before end-to-end. Keep end-to-end for flows that cross real boundaries. See the `test-pyramid` skill, if it is installed.
 
-If a test suite already exists, also use the `mutation-testing` skill, if it is installed, to find faults the suite cannot detect.
+### 6a. Challenge the strongest existing test
+
+For a changed rule, bug fix or coverage audit, start with the highest-impact observable failure. Work within the requested scope. In review or design mode, reason on paper only. A green suite alone cannot show which faults it detects.
+
+1. **Pin the rule.** Cite the requirement, contract or confirmed incident and the closest existing assertion. Separate conflicting sources or inferred rules into questions. Without an independent expected result, report an unresolved oracle and skip the verdict.
+2. **Try to fool the suite.** Pick one plausible wrong behavior at a time, such as an inverted boundary, dropped side effect, stale state or duplicate retry. State a concrete input or sequence where correct and faulty outcomes diverge. Check whether any current assertion observes that difference. Distinguish a missing input from a weak assertion or a mock that bypasses the risk.
+3. **Verify when execution is in scope.** Use the project's configured mutation runner or a disposable isolated copy with synthetic data and external effects disabled. Never edit the working implementation to seed faults. Run a stable green baseline first. Apply one fault, run the same focused tests, then discard the copy. If isolation, tooling or a stable baseline is unavailable, give a proposed check and the blocker. Stop on baseline failure and investigate separately.
+4. **Interpret evidence.** A relevant assertion failure kills the fault. Passing tests on a reached, behavior-changing fault mean it survived. Report unreached code separately. A timeout, build error, unrelated failure or flake is inconclusive. Claim equivalence only with a domain argument. Otherwise mark unknown. Never count a prediction as a run.
+5. **Close the gap.** When test edits are requested, add the smallest discriminating check at the lowest faithful level. Show it fails for the intended reason on the faulty variant and passes on clean code, then rerun the affected suite. Keep unresolved risk visible. Stop once the selected risk is demonstrated or the time budget expires.
+6. **Reuse incident evidence.** For a confirmed escape, derive a regression from the sanitized trigger, violated rule and observable consequence. Inspect sibling paths sharing that rule for the same omission. Link the case ID to the issue in existing project tests or notes when edits are in scope. Never copy customer data or assume a sibling is broken.
+
+Example — integer totals qualify for free shipping from 100000 with no upper limit. Checks at 99999, 100000 and 100001 all miss a mistaken cap at 120000. Keep the boundary checks and add 150000 → free. Changing `>= 100000` to `> 99999` is equivalent on this integer domain.
+
+Report one compact line per selected risk, highest impact first. Include rule, nearest test, fault, distinguishing input, expected vs faulty outcome, evidence (predicted or observed with command and result), and remaining risk. If only gaps were requested, omit already detected faults.
+
+Use the `mutation-testing` skill if installed for runner-specific guidance.
 
 ### 7. Write the tests, if code was asked for
 
@@ -96,6 +111,9 @@ I1… inputs, O1… outputs, R1… rules, S1… states, F1… flows, D1… depen
 
 ## Coverage
 Elements: N · Covered: N · Gaps: <IDs or none>
+
+## Fault challenges (when relevant)
+Case ID · closest test · fault · witness · evidence · residual risk
 
 ## Questions and assumptions
 ```
