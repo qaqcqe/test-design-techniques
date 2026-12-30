@@ -1,6 +1,6 @@
 {
   "name": "test-design",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Find missing test cases and edge cases in pull requests, bug fixes and new features. Get prioritized inputs and expected results, choose unit, integration or E2E tests, and check assertions with mutation testing.",
   "author": {
     "name": "qaqcqe",

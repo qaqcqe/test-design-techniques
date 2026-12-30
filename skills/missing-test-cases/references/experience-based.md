@@ -48,7 +48,7 @@ Start from [missing-case-checklist.md](missing-case-checklist.md).
 | Garbage collector | Visit every screen and menu systematically, briefly |
 | Back alley | Use the least-used features |
 | All-nighter | Leave the app running, open long sessions, let tokens expire |
-| Saboteur | Take away resources: network, disk, permissions, memory |
+| Saboteur | Return a simulated resource error from an in-memory fake and inspect recovery |
 | Antisocial | Enter the opposite of what is expected, cancel at every step |
 | Obsessive-compulsive | Repeat the same action many times, very fast |
 

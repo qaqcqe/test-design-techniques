@@ -57,7 +57,7 @@ These are the cases that agents and people forget most often.
 ## 7. State and lifecycle
 - [ ] Every invalid event in every state
 - [ ] Repeating the same action: double click, double submit, browser back then resubmit
-- [ ] Resuming after an interruption: app killed, session expired, network lost halfway through
+- [ ] Resuming after an interruption: simulated app restart, session expired, network lost halfway through
 - [ ] Acting on an entity that was deleted, archived, or changed by someone else (stale data)
 - [ ] First use (empty state) compared with long use (lots of history)
 
@@ -73,7 +73,7 @@ These are the cases that agents and people forget most often.
 - [ ] Partial failure: step 2 of 3 fails. What is rolled back, and what is left behind?
 - [ ] Offline, or flaky network
 - [ ] Rate limits and quotas reached, at our end or at the provider's
-- [ ] Disk full, memory low, CPU throttled
+- [ ] Simulated storage and memory errors or slow responses using fakes and a virtual clock
 
 ## 10. Security and access
 - [ ] Not logged in; expired token; token for a different environment
