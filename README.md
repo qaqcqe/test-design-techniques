@@ -1,5 +1,7 @@
 # Find missing test cases in pull requests and bug fixes
 
+[Tiếng Việt](README.vi.md) · [Find the skill on skills.sh](https://skills.sh/qaqcqe/test-design-techniques/missing-test-cases) · [Try a Playwright review](#try-a-playwright-review)
+
 Give your AI coding agent a diff, a spec or an existing test suite. It checks 14 categories of commonly missed cases and ties each proposed test to a rule, a concrete input and an expected result.
 
 > Try it on a PR — “Use `missing-test-cases` to review this diff. Show only gaps in the existing tests, highest risk first. For each gap, give me the assertion that would catch the bug.”
@@ -34,6 +36,16 @@ python3 evals/fault-challenge/check.py
 | Skips retry and guesses the ID | Missed | Caught |
 
 Both sets pass on clean code and an equivalent integer comparison. This small example measures hand-written assertions against four selected faults. It does not measure agent accuracy or predict performance on another project.
+
+## Try a Playwright review
+
+Paste this into your coding agent after installation. No running app or account required.
+
+> Use `missing-test-cases` in review mode. A cart starts with one item at $20. Changing quantity to 2 must update the subtotal immediately and retain both values after saving and reloading. Our Playwright test changes quantity and only checks that the Save button is enabled. Show the two highest-risk gaps, the exact assertions and a bug each would catch. Do not edit files or run a browser.
+
+Look for a **$40 subtotal before reload** and **quantity 2 plus $40 after reload**. A UI can calculate the right price locally while saving the old quantity. An enabled button proves neither result.
+
+For your own PR, replace the example with a diff, the intended behavior and the nearest existing test. [Report a case the skill missed](https://github.com/qaqcqe/test-design-techniques/issues/new) using a synthetic example without secrets or customer data.
 
 ## What you get
 
