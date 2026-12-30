@@ -13,6 +13,16 @@ The process is **model → techniques → cases → missing-case sweep → cover
 
 For failure scenarios, use synthetic inputs and in-process fakes only. Leave host settings, services, shared resources and live traffic untouched. If no fake is available, propose a test seam and label the case unexecuted.
 
+## Deep coverage for stateful features
+
+For a broad regression suite on a complex feature, expand by **distinct failure opportunities**. Keep focused reviews small. Honor explicit limits and retain the existing concurrency and boundary checks.
+
+1. Derive an independent expected-state table from the contract. For a small finite workflow enumerate all reachable histories up to completion, including intermediate and terminal prefixes. Keep histories with the same totals when their committed requests, order or side effects differ. For cycles, bound depth and document the cutoff.
+2. Generate a parameterized transition matrix. At each prefix try each legal action shape, a representative over-limit action per dimension, and each relevant invalid class. Cross validation with real state changes such as an exhausted dimension. Verify response and full state after every step.
+3. For each committed operation in each history, revisit its identity after intervening work. Try the original payload and each materially different valid payload under that identity, including cases where validation precedence matters. Check the historical response and absence of new effects.
+4. At each reachable failure point, combine a failed attempt with each distinct recovery action: same request, changed payload on the same key, intervening successful work then retry, and repeated failure. Check rollback and subsequent progress. Test racing duplicates, competing actions and failure versus success against all legal serial outcomes.
+5. Keep one case per distinct precondition, ordered action sequence and expected observation. Deduplicate equivalent traces, cosmetic key changes and repeated examples within a partition. Never split assertions for a count. Report the matrix dimensions, exclusions and remaining risks. If the space is large, cover high-risk interactions first and sample the rest with a recorded seed.
+
 ## The process
 
 Do the steps in order. Do not start writing cases before step 1 is written down.
