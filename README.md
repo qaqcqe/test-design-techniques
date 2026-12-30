@@ -1,6 +1,10 @@
-# missing-test-cases: test design skills for AI coding agents
+# Find missing test cases in pull requests and bug fixes
 
-**Test cases you can audit.** Your agent models the spec, applies the right technique to every input, rule and state, sweeps 14 categories of commonly missed cases, and tells you exactly what is still uncovered and what it had to assume.
+Give your AI coding agent a diff, a spec or an existing test suite. It checks 14 categories of commonly missed cases and ties each proposed test to a rule, a concrete input and an expected result.
+
+> Try it on a PR — “Use `missing-test-cases` to review this diff. Show only gaps in the existing tests, highest risk first. For each gap, give me the assertion that would catch the bug.”
+
+[See a checkout example](#what-you-get) · [Inspect the evaluation and its limits](#evaluation) · [Read the skill](skills/missing-test-cases/SKILL.md)
 
 ```bash
 npx skills add qaqcqe/test-design-techniques

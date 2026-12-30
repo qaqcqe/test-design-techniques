@@ -5,22 +5,27 @@
     "url": "https://github.com/qaqcqe"
   },
   "metadata": {
-    "description": "Test design skills for AI coding agents."
+    "description": "Test design and regression testing skills for AI coding agents."
   },
   "plugins": [
     {
       "name": "test-design",
       "source": "./",
-      "description": "Auditable test case design for AI agents, the right test level (unit, integration, E2E), and mutation testing.",
-      "version": "0.2.2",
+      "description": "Find missing test cases and edge cases in pull requests, bug fixes and new features. Get prioritized inputs and expected results, choose unit, integration or E2E tests, and check assertions with mutation testing.",
+      "version": "0.2.3",
       "category": "testing",
       "keywords": [
-        "testing",
-        "test-design",
-        "qa",
-        "test-coverage",
+        "agent-skills",
+        "code-review",
+        "e2e",
+        "edge-cases",
+        "missing-test-cases",
         "mutation-testing",
-        "e2e"
+        "qa",
+        "regression-testing",
+        "test-coverage",
+        "test-design",
+        "testing"
       ]
     }
   ]
