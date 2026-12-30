@@ -7,10 +7,33 @@ Give your AI coding agent a diff, a spec or an existing test suite. It checks 14
 [See a checkout example](#what-you-get) · [Inspect the evaluation and its limits](#evaluation) · [Read the skill](skills/missing-test-cases/SKILL.md)
 
 ```bash
-npx skills add qaqcqe/test-design-techniques
+npx skills add qaqcqe/test-design-techniques --skill missing-test-cases
 ```
 
 Works with Claude Code, Codex, Cursor, OpenCode, Gemini CLI and [other agents](https://github.com/vercel-labs/skills). Listed on [skills.sh](https://skills.sh/qaqcqe/test-design-techniques).
+
+## Try a retry bug in a minute
+
+Ask your agent to review this case with `missing-test-cases`.
+
+> An order is saved but the first reply times out. The client must retry once with the same key and receive the original order ID. Our test checks only the returned ID. What could still go wrong? Give a concrete input and the smallest missing assertions. Use an in-memory fake.
+
+A duplicate write can return the right ID. A client could also fabricate a successful response. For key `A`, check two attempts with the same key, one stored order and the original ID. Simulate the lost reply after the first save.
+
+Run the [standalone demo](evals/fault-challenge/check.py) from a checkout with Python 3.8+.
+
+```bash
+python3 evals/fault-challenge/check.py
+```
+
+| Deliberate fault | Original checks | Extended checks |
+|---|---|---|
+| Excludes the shipping threshold | Caught | Caught |
+| Adds a shipping upper limit | Missed | Caught |
+| Writes a duplicate order | Missed | Caught |
+| Skips retry and guesses the ID | Missed | Caught |
+
+Both sets pass on clean code and an equivalent integer comparison. This small example measures hand-written assertions against four selected faults. It does not measure agent accuracy or predict performance on another project.
 
 ## What you get
 

@@ -85,15 +85,17 @@ FMEA (failure mode and effects analysis) is the formal version: list the failure
 
 **Use when** real usage is the best source of cases.
 
-**Procedure**: record real requests or sessions (with personal data removed), replay them against the new version, and compare the responses or the end state with the old version. Shadow traffic sends live copies of requests to the new version without serving its answers to users.
+**Procedure**: replay synthetic request fixtures against old and new local handlers. Compare responses and final state. Keep all dependencies in memory.
 
-## 11. Fault injection and chaos engineering
+## 11. Fault injection with test doubles
 
-**Use when** the system depends on networks, services, disks or other processes that can fail.
+**Use when** a dependency can fail, delay or duplicate an operation. Only simulate the outcome at a local interface. Use a fresh fake per test.
 
-**Procedure**: inject one failure at a time: latency, timeouts, error responses, dropped connections, a full disk, a killed process, clock skew. State the expected behaviour first (retry, fall back, show an error, degrade). Run the experiment in production only with a limited blast radius and an off switch.
+1. Specify the expected outcome, retry bound and durable side effects.
+2. Run a successful control. Change one scripted reply to a timeout, unavailable service, malformed response or storage error. Use a virtual clock to model delays.
+3. Assert the observable error or recovery, call count and final state. Reset the fake and check the next operation succeeds.
 
-**Tools**: Toxiproxy, WireMock fault responses, Chaos Mesh, AWS Fault Injection Service, Gremlin.
+**Example** A fake order store records the order but loses its reply. Retry with the same key. If the contract promises idempotency, expect the original order ID and exactly one saved order. A success status alone could hide duplicates.
 
 ## 12. Symbolic and concolic execution
 

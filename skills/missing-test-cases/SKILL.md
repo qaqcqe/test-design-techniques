@@ -1,6 +1,6 @@
 ---
 name: missing-test-cases
-description: Find missing test cases, edge cases and regression risks when reviewing a pull request, fixing a bug, adding a feature or auditing test coverage. Use for test design from code, specs, APIs and UI flows. Check existing assertions, then prioritize gaps with concrete inputs and expected results. Apply equivalence partitioning, boundary value analysis, decision tables, pairwise testing and state transitions where relevant.
+description: Find missing test cases, edge cases and regression risks when reviewing a pull request, fixing a bug, adding a feature or auditing test coverage. Use for test design from code, specs, APIs and UI flows. Review unit, API and end-to-end tests for weak assertions and mutation testing gaps. Check existing assertions, then prioritize gaps with concrete inputs and expected results. Apply equivalence partitioning, boundary value analysis, decision tables, pairwise testing and state transitions where relevant.
 ---
 
 # Missing Test Cases
@@ -10,6 +10,8 @@ Produces a test case list you can audit: every case tied to a technique, the rul
 The usual gaps it is built to close: happy path only, one value per partition, no boundaries, no invalid partitions, rules tested one at a time, no state history, and no time, concurrency or failure cases.
 
 The process is **model → techniques → cases → missing-case sweep → coverage → level → tests**. A case list is not done until every element of the model is covered and the sweep finds nothing new.
+
+For failure scenarios, use synthetic inputs and in-process fakes only. Leave host settings, services, shared resources and live traffic untouched. If no fake is available, propose a test seam and label the case unexecuted.
 
 ## The process
 
@@ -40,7 +42,7 @@ From the spec, code or conversation, list the elements below and give each one a
 | States | State transition: every valid transition **and** invalid events in each state | Sequences matter → N-switch coverage. Large model → model-based testing |
 | Flows | Use case: main, alternate and exception flows | Realistic messy usage → scenario testing |
 | Stored entities | CRUD matrix | Old data or old clients exist → backward-compatibility cases |
-| Dependencies | Fault injection: fail, time out, slow, malformed, duplicate | Several services → contract testing |
+| Dependencies | Simulate failures, timeouts, delays, malformed or duplicate replies with local test doubles | Several services → contract testing |
 | Code is available | Branch coverage; MC/DC on critical decisions; loop testing | Data passed through many variables → data-flow testing |
 | Everything | Error guessing through the missing-case sweep (step 4) | Limited time → risk-based prioritisation, never silent deletion |
 
@@ -50,7 +52,7 @@ How to apply each technique, with worked examples:
 - [references/white-box.md](references/white-box.md): structure-based techniques
 - [references/experience-based.md](references/experience-based.md): error guessing, exploratory, attacks, tours, heuristics
 - [references/collaboration.md](references/collaboration.md): acceptance criteria, ATDD, example mapping
-- [references/modern.md](references/modern.md): metamorphic, property-based, fuzzing, contract, golden master, chaos, LLM evals and more
+- [references/modern.md](references/modern.md): metamorphic, property-based, fuzzing, contract, golden master, simulated dependency failures, LLM evals and more
 
 ### 3. Derive the cases
 
