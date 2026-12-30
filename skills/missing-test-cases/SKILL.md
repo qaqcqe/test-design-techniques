@@ -9,11 +9,13 @@ Produces a test case list you can audit: every case tied to a technique, the rul
 
 The usual gaps it is built to close: happy path only, one value per partition, no boundaries, no invalid partitions, rules tested one at a time, no state history, and no time, concurrency or failure cases.
 
-The process is **model → techniques → cases → missing-case sweep → coverage → level → tests**. A case list is not done until every element of the model is covered and the sweep finds nothing new.
+The process is **model → techniques → cases → missing-case sweep → coverage → level → tests**. Stop when the chosen obligations have witnesses or explicit gaps and the sweep is accounted for. A finite sweep cannot prove completeness.
 
 ## The process
 
 Do the steps in order. Do not start writing cases before step 1 is written down.
+
+For a patch, trace changed behavior through callers, stored data and downstream effects. Derive one regression that distinguishes the previous behavior from the intended one and one nearby unchanged control. If behavior should be preserved, compare both versions against a trusted contract. Record what could not be inspected.
 
 If tests already exist for the target, read them first. Map them into the model and coverage matrix, and report only the gaps.
 
@@ -34,7 +36,7 @@ From the spec, code or conversation, list the elements below and give each one a
 
 | Model element | Always apply | Add when |
 |---|---|---|
-| Each input | Equivalence partitioning (valid **and** invalid partitions) + boundary value analysis | Inputs constrain each other → domain analysis. Structured format (date, email, JSON, ID) → syntax testing |
+| Each input | Equivalence partitioning (valid **and** invalid partitions) + boundary value analysis for ordered domains | Inputs constrain each other → domain analysis. Structured format (date, email, JSON, ID) → syntax testing |
 | Each output | Output partitioning (one case per distinct output class) | No exact expected value is known → metamorphic or property-based testing |
 | Rules | Decision table over the combinations of conditions | Tangled logic → cause-effect graph. Many independent parameters → pairwise or classification tree |
 | States | State transition: every valid transition **and** invalid events in each state | Sequences matter → N-switch coverage. Large model → model-based testing |
@@ -44,7 +46,10 @@ From the spec, code or conversation, list the elements below and give each one a
 | Code is available | Branch coverage; MC/DC on critical decisions; loop testing | Data passed through many variables → data-flow testing |
 | Everything | Error guessing through the missing-case sweep (step 4) | Limited time → risk-based prioritisation, never silent deletion |
 
-How to apply each technique, with worked examples:
+For every relevant row select a criterion and state the bug it could reveal. Load only applicable guides. For large spaces name the bound, constraints and remaining risk. Keep explicit business rules even when sampling configurations.
+
+- [Advanced design](references/advanced-design.md) §1 for coupled boundaries, competing validations and constrained or mixed-strength combinations, §2 for clause independence, masking, paths and weak assertions, §3 for event order, clocks and stateful generation. For small Boolean models optionally run [the interaction audit](scripts/interactions.py) as shown in §1.
+- [System design](references/system-design.md) for concurrent data, retries, recovery, migration, workload, accessibility, Unicode and agent actions. Select the matching recipe and record its observable evidence.
 
 - [references/black-box.md](references/black-box.md): specification-based techniques
 - [references/white-box.md](references/white-box.md): structure-based techniques
@@ -58,7 +63,7 @@ Follow each chosen technique's procedure from the references. Each case records 
 
 - **Use concrete values.** Write `a@b.co` and `100.00`, not "a valid email" or "a large amount".
 - **Make the expected result checkable**: an exact value, message, state, or HTTP status. Never write "works correctly" or "handles it gracefully".
-- **Put one invalid input in each negative case**, so that one error cannot hide another.
+- **Isolate each invalid input first** to prevent masking. Add multi-error cases for precedence, aggregation or interaction risks.
 - **Take expected values from the spec, never from the implementation.** Code under test cannot be its own oracle.
 - **Name the oracle** when the expected value is not obvious: the spec line, the calculation, or the property used.
 
@@ -68,7 +73,11 @@ Go through [references/missing-case-checklist.md](references/missing-case-checkl
 
 ### 5. Build the coverage matrix and gap report
 
-Check that every element ID from step 1 (and every partition, boundary, rule combination and transition within it) appears in the `Covers` column of at least one case. An element with no case is a gap: add a case, or state why it is out of scope. Report: `Elements: N · Covered: N · Gaps: <IDs or none>`.
+Break each element into named obligations such as R1.row3 or S1.paid.cancel. For each criterion list the feasible set or explain why its size is unknown. Record exclusions with evidence. Keep unknown feasibility, missing oracles and deferred work visible. A budget cut never makes an obligation infeasible.
+
+Map each obligation to a concrete stimulus, case ID and observable check. For existing tests cite the file and assertion. A matching ID, line hit or HTTP 200 alone cannot establish a fee check. Count distinct obligations once per criterion. Separate proposed designs, existing assertions and observed run results. A failed assertion is evidence of a check and a failing result. Never count a proposed test as passed.
+
+Report element coverage only when all selected obligations for that element have checkable cases. Include partial elements in gaps. For incomplete models label the denominator unknown and list known witnesses. Do not combine unrelated criteria into a percentage.
 
 ### 6. Put each case at the right level
 
@@ -89,12 +98,14 @@ A failing test is a possible bug in the code: report it with the case ID. Never 
 I1… inputs, O1… outputs, R1… rules, S1… states, F1… flows, D1… dependencies, A1… assumptions
 
 ## Test cases
-| ID | Title | Technique | Covers | Level | Priority | Input | Expected |
+| ID | Title | Technique | Covers | Level | Priority | Preconditions | Input | Expected / oracle |
 
 ## Missing-case sweep
 | Category | Cases or N/A + reason |
 
 ## Coverage
+| Criterion | Feasible | Designed | Existing checks | Run evidence or unrun | Gap IDs / exclusions |
+
 Elements: N · Covered: N · Gaps: <IDs or none>
 
 ## Questions and assumptions
@@ -111,7 +122,7 @@ For a small function, keep each section short: a few lines of model, one shared 
 | "Each rule gets one test" | Rules interact. Build a decision table over the combinations |
 | "The spec doesn't mention it" | Unspecified behaviour is an assumption. List it and give it a case |
 | "That edge case is unlikely" | Rank it with risk-based prioritisation; do not delete it |
-| "There are too many combinations" | Use pairwise or a classification tree. Do not skip them |
+| "There are too many combinations" | Model constraints, cover critical clusters and report untested combinations |
 | "Coverage is 90%, so we're done" | Coverage shows what ran, not what was checked. Use mutation testing |
 | "We'll catch it in E2E" | Test it at the lowest level that can catch it |
 | "Expected: shows an error" | Which error, which text, which status, and what state is left behind? |
