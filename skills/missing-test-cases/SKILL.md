@@ -1,6 +1,6 @@
 ---
 name: missing-test-cases
-description: Find missing test cases, edge cases and regression risks when reviewing a pull request, fixing a bug, adding a feature or auditing test coverage. Use for test design from code, specs, APIs and UI flows. Review unit, API and end-to-end tests for weak assertions and mutation testing gaps. Check existing assertions, then prioritize gaps with concrete inputs and expected results. Apply equivalence partitioning, boundary value analysis, decision tables, pairwise testing and state transitions where relevant.
+description: Also called missed-test-case. Find missing test cases, edge cases and regression risks when reviewing a pull request, fixing a bug, adding a feature or auditing test coverage. Use for test design from code, specs, APIs and UI flows. Review unit, API and end-to-end tests for weak assertions and mutation testing gaps. Check existing assertions, then prioritize gaps with concrete inputs and expected results. Apply equivalence partitioning, boundary value analysis, decision tables, pairwise testing and state transitions where relevant.
 ---
 
 # Missing Test Cases
@@ -116,6 +116,12 @@ Example — integer totals qualify for free shipping from 100000 with no upper l
 Report one compact line per selected risk, highest impact first. Include rule, nearest test, fault, distinguishing input, expected vs faulty outcome, evidence (predicted or observed with command and result), and remaining risk. If only gaps were requested, omit already detected faults.
 
 Use the `mutation-testing` skill if installed for runner-specific guidance.
+
+### 6b. Challenge a suspected bug before counting it
+
+For each high-impact finding, try to disprove the diagnosis. Identify the strongest alternative (fixture residue, stale mock, clock skew, ambiguous contract, or another test). Choose the smallest control that separates it from a product defect. For example, if a retry appears to create a second order, compare one submission with a retry using the same key on separate clean fixtures. Check persisted order IDs, since two success responses can describe the same order. If the symptom occurs only after another test, preserve that sequence and distinguish legitimate shared state from fixture leakage.
+
+When execution is authorized, replay in isolation with recorded inputs, seed and clock. If the control contradicts the diagnosis, withdraw or reclassify it. Keep unverified observations separate from confirmed defects. Group failures by demonstrated common cause and retain their case IDs. If causality is unclear, report symptom clusters with the check that would split or merge them. For A/B claims, use the same clean snapshot, held-out faults and time budget. Report gains and previously caught faults now missed. When the baseline is zero, give absolute counts.
 
 ### 7. Write the tests, if code was asked for
 
